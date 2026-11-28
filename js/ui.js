@@ -1,4 +1,4 @@
-import { fetchapi, getcard} from "./api.js";
+import { fetchapi, getcard,ajoutercartcard} from "./api.js";
 
 let product = []
 let error = document.querySelector("#erreur");
@@ -45,12 +45,12 @@ export function affichertask(data) {
             desc.textContent = element.description
 
             let modifier = document.createElement('button')
-            modifier.className = "border p-2 modifier"
+            modifier.className = "bg-blue-500 text-white px-3 py-1 rounded  mr-2 modifier"
             modifier.textContent = "modifier"
             modifier.setAttribute("data-id", element.id)
 
             let supprimer = document.createElement('button')
-            supprimer.className = "border p-2 bg-red supprimer"
+            supprimer.className = "bg-red-500 text-white px-3 py-1 rounded  supprimer"
             supprimer.textContent = "supprimer"
             supprimer.setAttribute("data-id", element.id)
             
@@ -80,12 +80,12 @@ export function affichertask(data) {
 
 
             let modifier = document.createElement('button')
-            modifier.className = "border p-2 modifier"
+            modifier.className = "bg-blue-500 text-white px-3 py-1 rounded  mr-2 modifier"
             modifier.textContent = "modifier"
             modifier.setAttribute("data-id", element.id)
 
              let supprimer = document.createElement('button')
-           supprimer.className = "border p-2 bg-red supprimer"
+           supprimer.className = "bg-red-500 text-white px-3 py-1 rounded  supprimer"
             supprimer.textContent = "supprimer"
             supprimer.setAttribute("data-id", element.id)
              
@@ -112,12 +112,12 @@ export function affichertask(data) {
             let desc = document.createElement("p")
             desc.textContent = element.description
             let modifier = document.createElement('button')
-            modifier.className = "border p-2 modifier"
+            modifier.className = "bg-blue-500 text-white px-3 py-1 rounded  mr-2 modifier"
             modifier.textContent = "modifier"
             modifier.setAttribute("data-id", element.id)
 
              let supprimer = document.createElement('button')
-           supprimer.className = "border p-2 bg-red supprimer"
+           supprimer.className = "bg-red-500 text-white px-3 py-1 rounded supprimer"
             supprimer.textContent = "supprimer"
             supprimer.setAttribute("data-id", element.id)
           
@@ -147,20 +147,25 @@ export async function ouvrirModal(id) {
     my_modal_1.querySelector('[name="status"]').value = data.status;
 }
 
-
-export function ajouterTask(e) {
+export async function ajouterTask(e) {
     e.preventDefault();
 
     let newcard = {
         title: document.querySelector('#title').value,
         description: document.querySelector('#desc').value,
         priority: document.querySelector('#Priority').value,
-       assignee: document.querySelector('#name').value,
+        assignee: document.querySelector('#name').value,
         status: "todo"
     };
 
-    product.push(newcard);
-    affichertask(product);
-    document.querySelector("#form-card").reset();
-}
+    try {
+        await ajoutercartcard(newcard);
 
+        getdata("", "");
+
+        document.querySelector("#form-card").reset();
+
+    } catch (error) {
+        console.log(error);
+    }
+}

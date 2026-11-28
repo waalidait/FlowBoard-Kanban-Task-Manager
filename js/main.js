@@ -1,4 +1,4 @@
-import { modifiercartcard,suprimmercard } from "./api.js";
+import { modifiercartcard, suprimmercard } from "./api.js";
 
 import {
     getdata,
@@ -35,6 +35,7 @@ form.addEventListener("submit", ajouterTask);
 
 document.addEventListener("click", (e) => {
     if (e.target.classList.contains("modifier")) {
+        btnadd_1.classList.add("hidden")
         ouvrirModal(e.target.dataset.id);
     }
 });
@@ -53,25 +54,62 @@ modefier.addEventListener("click", async () => {
 
     try {
         await modifiercartcard(data.id, data);
-        
-    }catch (error) {
-        errmodification.classList.remove("hidden");
+        my_modal_1.close()
+        getdata(select.value, input.value);
+
+    } catch (error) {
+        Swal.fire({
+            icon: "error",
+            title: "Erreur !",
+            text: "La modification a échoué."
+        });
+
         console.log(error);
     }
-
- 
-    getdata(select.value, input.value);
 
 });
 
 //suprimer une task
 
-document.addEventListener("click", async(e)=>{
-    if(e.target.classList.contains("supprimer")){
-    console.log(e.target.dataset.id)
-    await suprimmercard(e.target.dataset.id)
-     getdata(select.value, input.value);
-    }
+document.addEventListener("click", async (e) => {
+
+    if (e.target.classList.contains("supprimer")) {
+        console.log(e.target.dataset.id)
+
+        try {
+            await suprimmercard(e.target.dataset.id)
+            getdata(select.value, input.value);
+        } catch(error){
+              Swal.fire({
+                icon: "error",
+                title: "Erreur !",
+                text: "La suppression a échoué."
+            });
+
+            console.log(error);
+        }
          
+    }
+
 })
- 
+
+let btnadd = document.querySelector(".btn")
+let btnmodefier = document.querySelector("#modify")
+let btnadd_1 = document.querySelector("#ajouter")
+
+btnadd.addEventListener("click", () => {
+    btnadd_1.classList.remove("hidden");
+    btnmodefier.classList.add("hidden");
+
+    my_modal_1.showModal();
+});
+
+document.addEventListener("click", (e) => {
+    if (e.target.classList.contains("modifier")) {
+
+        btnadd_1.classList.add("hidden");
+        btnmodefier.classList.remove("hidden");
+
+        ouvrirModal(e.target.dataset.id);
+    }
+});
